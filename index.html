@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1915">
+  <title>Trong Dong Stadium - Pick Your Seat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Trong Dong Stadium home">
+      <span class="brand-mark" aria-hidden="true">TD</span>
+      <span>TRONG DONG<br><b>STADIUM</b></span>
+    </a>
+    <div class="event-mini">
+      <span>20 DEC 2026</span>
+      <strong>VIETNAM vs. JAPAN</strong>
+      <span>19:30 · HANOI</span>
+    </div>
+    <button class="cart-jump" type="button" aria-label="Open selected tickets">
+      Tickets <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero-copy">
+      <div>
+        <p class="eyebrow">AFC INTERNATIONAL FRIENDLY</p>
+        <h1>YOUR VIEW.<br><span>YOUR NIGHT.</span></h1>
+      </div>
+      <p class="intro">Drag the stadium to explore. Tap any glowing seat to claim your place in the bronze drum.</p>
+    </section>
+
+    <section class="booking-layout">
+      <div class="venue-card">
+        <div class="venue-toolbar">
+          <div class="legend" aria-label="Seat price legend">
+            <span><i class="dot standard"></i>Standard</span>
+            <span><i class="dot club"></i>Club</span>
+            <span><i class="dot premium"></i>Premium</span>
+            <span><i class="dot unavailable"></i>Unavailable</span>
+          </div>
+          <div class="view-controls" aria-label="Stadium view controls">
+            <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+            <button id="resetView" type="button">Reset view</button>
+            <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <div class="scene" id="scene" aria-label="Interactive 3D stadium. Drag to rotate.">
+          <div class="stadium" id="stadium">
+            <div class="stadium-shadow"></div>
+            <div class="outer-ring"></div>
+            <div class="field" aria-hidden="true">
+              <div class="field-lines"><i></i></div>
+              <span class="goal goal-north"></span>
+              <span class="goal goal-south"></span>
+            </div>
+            <div id="northStand" class="stand stand-north" data-name="North Stand"></div>
+            <div id="eastStand" class="stand stand-east" data-name="East Club"></div>
+            <div id="southStand" class="stand stand-south" data-name="South Stand"></div>
+            <div id="westStand" class="stand stand-west" data-name="West Premium"></div>
+          </div>
+          <div class="drag-hint" aria-hidden="true">DRAG TO ORBIT</div>
+        </div>
+
+        <div class="venue-footer">
+          <span><b id="availableCount">0</b> seats available</span>
+          <span id="selectionStatus" role="status" aria-live="polite">Select up to 6 seats</span>
+        </div>
+      </div>
+
+      <aside class="ticket-panel" id="ticketPanel">
+        <div class="panel-heading">
+          <p class="eyebrow">YOUR ORDER</p>
+          <h2>Match tickets</h2>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <span class="empty-ticket" aria-hidden="true"></span>
+          <strong>No seats selected</strong>
+          <p>Choose a glowing seat from the stadium map.</p>
+        </div>
+
+        <ul class="ticket-list" id="ticketList" aria-label="Selected seats"></ul>
+
+        <div class="order-total">
+          <span>Total <small>including fees</small></span>
+          <strong id="totalPrice">$0</strong>
+        </div>
+        <button class="checkout" id="checkout" type="button" disabled>
+          Continue to checkout <span>→</span>
+        </button>
+        <p class="secure-note">Seats held for 10 minutes after checkout begins.</p>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="checkoutDialog">
+    <button class="dialog-close" type="button" aria-label="Close checkout">×</button>
+    <p class="eyebrow">SEATS RESERVED</p>
+    <h2>You are going<br>to the match.</h2>
+    <p id="dialogSummary"></p>
+    <button class="checkout dialog-action" type="button">Complete payment</button>
+    <small>Demo checkout — no payment will be taken.</small>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
